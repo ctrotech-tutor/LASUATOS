@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>LASUATOS — presentation deck</title>
+<title>LASUATOS: presentation deck</title>
 <style>
   @font-face { font-family: Jakarta; src: url(jakarta.woff2) format('woff2'); font-weight: 200 800; }
   @font-face { font-family: Inter; src: url(inter.woff2) format('woff2'); font-weight: 100 900; }
@@ -103,20 +103,20 @@ const SLIDES = [
   { eyebrow: 'What LASUATOS is', h1: 'Scan. Face check. <em>On the register.</em>',
     points: [
       'The lecturer opens a session; a <b>code fills the projector screen</b>.',
-      'Students scan it and take a <b>two-second face check</b> — from their own phone browser.',
+      'Students scan it and take a <b>two-second face check</b>, right in their phone’s browser.',
       'The register fills itself, live. <b>Thirty seconds a student. Nothing to install.</b>',
     ] },
 
   { eyebrow: 'Why it cannot be faked', h1: 'Four checks, <em>every time.</em>', tiles: [
-    ['A code that keeps changing', 'The QR on the projector is new every 30 seconds. A photo of it is useless in the next class — and the next minute.'],
+    ['A code that keeps changing', 'The QR on the projector is new every 30 seconds. A photo of it is useless in the next class, or even the next minute.'],
     ['A face, not a password', 'Each check-in matches the student’s live face against their registered photos. Sharing a phone or a code does not move a face.'],
-    ['One phone, one owner', 'A phone marks its owner — and at most one classmate, flagged to the lecturer.'],
+    ['One phone, one owner', 'A phone marks its owner, plus one classmate at most, and that one gets flagged to the lecturer.'],
     ['In the room, not in bed', 'Mapped venues check the phone’s position against the hall’s outline. Clearly-outside readings are rejected.'],
   ] },
 
   { eyebrow: 'Built for LASU reality', h1: 'Made for <em>this</em> campus.',
     points: [
-      '<b>Any phone, any browser</b> — nothing from an app store, nothing to update.',
+      '<b>Any phone, any browser</b>. Nothing from an app store, nothing to update.',
       '<b>Light on data:</b> a whole check-in is lighter than opening a social app once.',
       '<b>Students who cannot open their LASU mailbox</b> link a personal email and get their codes where they actually read mail.',
       '<b>Rehearsed for the 8 a.m. rush:</b> 300 phones in one minute, everyone recorded exactly once.',
@@ -124,23 +124,23 @@ const SLIDES = [
 
   { eyebrow: 'Proof it holds up', h1: 'Tested like it is <em>already big.</em>', tiles: [
     ['The 300-student rush, rehearsed', 'Simulated on real servers with the real face check: every student recorded exactly once, none twice, none lost.'],
-    ['1,280 automated tests', 'They run on every change before it can go live. 182 API routes, every one rate-limited and validated.'],
-    ['Nightly encrypted backups', 'Every backup is restored and compared before it is kept — a backup that was never tested is not a backup.'],
-    ['Two security reviews', 'And 38 written design decisions — every “why” is on record, open to the university’s own reviewers.'],
+    ['1,280 automated tests', 'They run on every change before it can go live. Over 200 API routes, every one rate-limited and validated.'],
+    ['Nightly encrypted backups', 'Every backup is restored and compared before it is kept. An untested backup is just a file.'],
+    ['Two security reviews', 'And 38 written design decisions. Every “why” is on record, open to the university’s own reviewers.'],
   ] },
 
   { eyebrow: 'For lecturers', h1: 'The register <em>writes itself.</em>',
     points: [
-      '<b>Watch it fill live</b> — who is in, whose face was unsure, who needs a hand.',
+      '<b>Watch it fill live</b>: who is in, whose face was unsure, who needs a hand.',
       '<b>Reports and the exam-eligibility list</b> (the 75% rule) as a spreadsheet, any week of the semester.',
-      '<b>Disputes are settled in the app</b>, with the evidence attached — not in the corridor after class.',
+      '<b>Disputes are settled in the app</b>, with the evidence attached. No more corridor arguments after class.',
     ] },
 
   { eyebrow: 'For the department and faculty', h1: 'Every change <em>leaves a signature.</em>',
     points: [
-      '<b>Class lists belong to the HOC</b> — the list is the source of truth for names and matric numbers.',
+      '<b>Class lists belong to the HOC</b>: the list is the source of truth for names and matric numbers.',
       '<b>Corrections are never silent:</b> attendance is revoked, not deleted, and every correction records who and why.',
-      '<b>Appeals go to the department in-app</b> — a decided appeal is final and tamper-proof, enforced by the database itself.',
+      '<b>Appeals go to the department in the app</b>. A decided appeal is final and tamper-proof, enforced by the database itself.',
     ] },
 
   { eyebrow: 'Privacy, plainly', h1: 'The face photo <em>is deleted.</em>',
@@ -148,11 +148,11 @@ const SLIDES = [
       '<b>Check-in photos are deleted immediately after the check-in.</b> What remains is a mathematical signature that cannot be turned back into a photo.',
       '<b>Consent first;</b> the student can see their own registered photo at any time.',
       '<b>Location is read only at check-in</b>, only for mapped venues, and kept as evidence apart from the register.',
-      '<b>How long everything is kept is in writing</b> — and enforced by a job that runs every night.',
+      '<b>How long everything is kept is in writing</b>, and a nightly job enforces it.',
     ] },
 
   { eyebrow: 'What it costs', h1: 'Today: <em>₦0 a month.</em>', ledger: [
-    ['Today — the pilot', 'Every service on a permanent free plan; no credit card attached to anything.', '₦0', true],
+    ['Today: the pilot', 'Every service on a permanent free plan; no credit card attached to anything.', '₦0', true],
     ['Daily use across a faculty', 'A paid app-hosting plan (about 2–3 thousand students in daily use).', '≈ ₦28,000/mo', false],
     ['The whole university', 'Worst case, 30,000+ students daily.', '≈ ₦50–60,000/mo', false],
     ['If LASU adopts it', 'University servers and a lasu.edu.ng address.', '₦0 to the project', true],
@@ -161,14 +161,14 @@ const SLIDES = [
   { eyebrow: 'The honest limits', h1: 'We say these <em>before you ask.</em>',
     points: [
       '<b>Free plans can pause in an extreme month.</b> Usage is monitored, and the upgrade is a ten-minute settings change the moment a faculty adopts it.',
-      '<b>Today every service sits under one developer’s accounts.</b> Every provider here supports transfer to a university account — that handover is prepared.',
-      '<b>Free email is capped at 300 a day</b> — a fallback doubles it, and a paid tier removes it entirely.',
+      '<b>Today every service sits under one developer’s accounts.</b> Every provider here supports transfer to a university account; that handover is prepared.',
+      '<b>Free email is capped at 300 a day</b>. A fallback doubles it, and a paid tier removes it entirely.',
       '<b>After a quiet spell, the first request can take a second longer.</b> In practice the lecturer opens the session as students settle.',
     ] },
 
   { eyebrow: 'The ask', h1: 'Let the pilot <em>run in the open.</em>',
     points: [
-      '<b>Today:</b> real class lists, real lectures, real registers in this faculty — the system is live and free.',
+      '<b>Today:</b> real class lists, real lectures, real registers in this faculty. The system is live and free.',
       '<b>Next:</b> attendance.lasu.edu.ng on the university’s own infrastructure, with the university holding the keys.',
     ], cta: true },
 ];
@@ -180,7 +180,7 @@ root.innerHTML = SLIDES.map((s, i) => {
     return `<section class="slide title" data-i="${i}">
       <img class="mark" alt="LASUATOS" src="data:image/svg+xml;utf8,${encodeURIComponent(MARK)}">
       <h1>LASUATOS</h1>
-      <div class="tag">Attendance in seconds — and it can’t be faked.</div>
+      <div class="tag">Attendance in seconds. And it can’t be faked.</div>
       <div class="for">Built for Lagos State University · running as a live pilot today</div>
       ${foot(n, SLIDES.length)}
     </section>`;
@@ -189,7 +189,7 @@ root.innerHTML = SLIDES.map((s, i) => {
   if (s.points) body += `<ul class="points">${s.points.map((p) => `<li>${TICK}<span>${p}</span></li>`).join('')}</ul>`;
   if (s.tiles) body += `<div class="tiles">${s.tiles.map(([b, t]) => `<div class="tile"><b>${b}</b><span>${t}</span></div>`).join('')}</div>`;
   if (s.ledger) body += `<div class="ledger">${s.ledger.map(([b, t, price, zero]) => `<div class="row${zero ? ' zero' : ''}"><b>${b}</b><span>${t}</span><i>${price}</i></div>`).join('')}</div>${s.note ? `<div class="note">${s.note}</div>` : ''}`;
-  if (s.cta) body += `<div class="spacer"></div><div class="cta">${QR ? `<div class="qr"><img alt="Open LASUATOS" src="${QR}"></div>` : ''}<div><b>lasuatos.vercel.app</b><span>Open it on any phone — try the check-in yourself.</span></div></div>`;
+  if (s.cta) body += `<div class="spacer"></div><div class="cta">${QR ? `<div class="qr"><img alt="Open LASUATOS" src="${QR}"></div>` : ''}<div><b>lasuatos.vercel.app</b><span>Open it on any phone and try the check-in yourself.</span></div></div>`;
   return `<section class="slide" data-i="${i}">
     ${brand}
     <div class="eyebrow" style="margin-top:64px">${s.eyebrow}</div>
