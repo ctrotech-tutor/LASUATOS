@@ -1,0 +1,14 @@
+{
+  "name": "lasuatos-presentation",
+  "private": true,
+  "type": "module",
+  "description": "Renders the LASUATOS presentation deck (PNGs + PDF) from src/deck.html. Not part of the pnpm workspace; see README.md.",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "@sparticuz/chromium": "153.0.0",
+    "puppeteer-core": "25.18.1",
+    "qrcode": "^1.5.4"
+  }
+}
