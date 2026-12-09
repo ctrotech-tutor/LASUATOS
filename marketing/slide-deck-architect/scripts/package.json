@@ -1,0 +1,10 @@
+{
+  "name": "slide-deck-architect-scripts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@office-kit/pptx": "^0.30.0",
+    "@office-kit/pptx-preview": "^0.23.0"
+  }
+}
