@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LASUATOS — presentation deck</title>
+<style>
+  @font-face { font-family: Jakarta; src: url(jakarta.woff2) format('woff2'); font-weight: 200 800; }
+  @font-face { font-family: Inter; src: url(inter.woff2) format('woff2'); font-weight: 100 900; }
+  :root {
+    --navy: #153B5B; --deep: #0F2C45; --gold: #D8B15C; --ochre: #C59A42;
+    --paper: #F7F8F4; --mist: #C9D7E3; --ink: #10202E; --ink-2: #4A6378;
+    --w: 1920px; --h: 1080px; --pad: 110px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #07141f; }
+  body { font-family: Inter, sans-serif; -webkit-font-smoothing: antialiased; }
+
+  .slide {
+    position: relative; width: var(--w); height: var(--h); overflow: hidden;
+    display: flex; flex-direction: column; padding: 84px var(--pad) 72px;
+    color: #fff; background: linear-gradient(160deg, var(--navy) 0%, var(--deep) 78%, #0C2438 100%);
+  }
+  @media screen { .slide { display: none; } .slide.on { display: flex; } }
+  @media print {
+    @page { size: 1920px 1080px; margin: 0; }
+    html, body { background: none; }
+    .slide { page-break-after: always; break-inside: avoid; }
+  }
+
+  .brand { display: inline-flex; align-items: center; gap: 16px; align-self: flex-start; padding: 12px 28px 12px 14px; border-radius: 999px; background: rgba(247,248,244,0.96); box-shadow: 0 12px 30px rgba(5,18,32,0.28); }
+  .brand img { width: 54px; height: 54px; display: block; }
+  .brand b { font: 800 28px/1 Jakarta, sans-serif; letter-spacing: 1.6px; color: var(--navy); }
+  .brand span { display: block; font: 600 18px/1.2 Inter, sans-serif; color: var(--ink-2); margin-top: 4px; }
+
+  .eyebrow { font: 700 24px/1 Inter, sans-serif; letter-spacing: 3.4px; text-transform: uppercase; color: var(--gold); }
+  h1 { font: 800 92px/1.06 Jakarta, sans-serif; letter-spacing: -0.03em; margin-top: 30px; text-wrap: balance; }
+  h1 em { font-style: normal; color: var(--gold); }
+  .sub { font: 400 36px/1.45 Inter, sans-serif; color: var(--mist); margin-top: 30px; max-width: 40em; }
+  .spacer { flex: 1; min-height: 30px; }
+
+  ul.points { list-style: none; display: grid; gap: 30px; margin-top: 54px; max-width: 1460px; }
+  ul.points li { display: flex; align-items: flex-start; gap: 24px; font: 500 33px/1.38 Inter, sans-serif; color: #EEF3F7; }
+  ul.points li svg { flex: 0 0 auto; width: 44px; height: 44px; margin-top: 4px; }
+  ul.points li b { font-weight: 700; color: #fff; }
+
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 44px; }
+  .tile { background: rgba(247,248,244,0.07); border: 1.5px solid rgba(216,177,92,0.4); border-radius: 28px; padding: 32px 40px; }
+  .tile b { display: block; font: 800 34px/1.15 Jakarta, sans-serif; color: var(--gold); letter-spacing: -0.01em; }
+  .tile span { display: block; font: 400 26px/1.4 Inter, sans-serif; color: var(--mist); margin-top: 12px; }
+
+  .ledger { margin-top: 40px; background: var(--paper); color: var(--ink); border-radius: 30px; padding: 10px 54px; box-shadow: 0 30px 60px rgba(5,18,32,0.35); max-width: 1560px; }
+  .ledger .row { display: flex; align-items: baseline; gap: 30px; padding: 21px 0; border-bottom: 1.5px solid #E4E9EE; }
+  .ledger .row:last-child { border-bottom: 0; }
+  .ledger .row b { flex: 0 0 560px; font: 800 31px/1.2 Jakarta, sans-serif; letter-spacing: -0.01em; }
+  .ledger .row span { flex: 1; font: 400 26px/1.35 Inter, sans-serif; color: var(--ink-2); }
+  .ledger .row i { font-style: normal; font: 800 32px/1 Jakarta, sans-serif; color: var(--navy); white-space: nowrap; }
+  .ledger .row.zero i { color: #1F6B4A; }
+  .note { font: 500 22px/1.4 Inter, sans-serif; color: #A9BED0; margin-top: 22px; }
+
+  .cta { display: flex; align-items: center; gap: 30px; background: var(--paper); color: var(--navy); border-radius: 30px; padding: 30px 40px; box-shadow: 0 30px 60px rgba(5,18,32,0.35); align-self: flex-start; }
+  .cta .qr { padding: 8px; background: #fff; border-radius: 16px; border: 2px solid #E2E8EE; }
+  .cta .qr img { display: block; width: 170px; height: 170px; image-rendering: pixelated; }
+  .cta b { display: block; font: 800 44px/1.1 Jakarta, sans-serif; letter-spacing: -0.02em; }
+  .cta span { display: block; font: 500 27px/1.35 Inter, sans-serif; color: var(--ink-2); margin-top: 8px; }
+
+  .foot { display: flex; justify-content: space-between; align-items: center; font: 600 22px/1 Inter, sans-serif; color: #A9BED0; letter-spacing: 0.4px; }
+  .foot b { color: #fff; font-weight: 700; }
+
+  /* Title slide */
+  .slide.title { align-items: center; text-align: center; justify-content: center; padding-top: 60px; }
+  .slide.title .mark { width: 150px; height: 150px; border-radius: 40px; box-shadow: 0 34px 70px rgba(5,18,32,0.5); }
+  .slide.title h1 { font-size: 128px; margin-top: 44px; }
+  .slide.title .tag { font: 800 40px/1.25 Jakarta, sans-serif; color: var(--gold); margin-top: 26px; letter-spacing: -0.01em; }
+  .slide.title .for { font: 500 30px/1.4 Inter, sans-serif; color: var(--mist); margin-top: 30px; }
+  .slide.title .foot { position: absolute; left: var(--pad); right: var(--pad); bottom: 60px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+/* global document */
+const q = new URLSearchParams(location.search);
+const QR = q.get('qr') || '';
+const ONLY = q.has('s') ? Number(q.get('s')) : null;
+
+const MARK = '<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block"><rect x="1" y="1" width="46" height="46" rx="14" fill="#153B5B"/><path d="M12.5 35V18.5a6 6 0 0 1 6-6h9.2a6 6 0 0 1 4.24 1.76l3.56 3.56a6 6 0 0 1 1.76 4.24V35" stroke="#F7F8F4" stroke-width="2.2" stroke-linecap="round"/><path d="M18.5 35V25h12v10" stroke="#F7F8F4" stroke-width="2.2" stroke-linejoin="round"/><path d="m21.5 20.5 2.4 2.4 5-5.2" stroke="#D8B15C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34.5" cy="12.5" r="2.3" fill="#D8B15C"/></svg>';
+const MARK_URI = `data:image/svg+xml;utf8,${encodeURIComponent(MARK)}`;
+const TICK = '<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="rgba(216,177,92,0.14)" stroke="#D8B15C" stroke-width="2"/><path d="m14 22.5 5.5 5.5 11-12" fill="none" stroke="#D8B15C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+const brand = `<div class="brand"><img alt="" src="${MARK_URI}"><div><b>LASUATOS</b><span>Lagos State University</span></div></div>`;
+const foot = (n, total) => `<div class="foot"><span><b>lasuatos</b>.vercel.app</span><span>${n} / ${total}</span></div>`;
+
+const SLIDES = [
+  { kind: 'title' },
+
+  { eyebrow: 'The problem', h1: 'Attendance still runs on <em>paper and trust.</em>',
+    points: [
+      '<b>Sheets get lost, copied and signed for absent friends.</b> Nobody can prove otherwise either way.',
+      '<b>When exam eligibility is disputed, there is no record to check.</b> The argument, not the evidence, decides.',
+      '<b>Lecturers carry the paperwork.</b> Counting, keeping and defending registers is unpaid work.',
+    ] },
+
+  { eyebrow: 'What LASUATOS is', h1: 'Scan. Face check. <em>On the register.</em>',
+    points: [
+      'The lecturer opens a session; a <b>code fills the projector screen</b>.',
+      'Students scan it and take a <b>two-second face check</b> — from their own phone browser.',
+      'The register fills itself, live. <b>Thirty seconds a student. Nothing to install.</b>',
+    ] },
+
+  { eyebrow: 'Why it cannot be faked', h1: 'Four checks, <em>every time.</em>', tiles: [
+    ['A code that keeps changing', 'The QR on the projector is new every 30 seconds. A photo of it is useless in the next class — and the next minute.'],
+    ['A face, not a password', 'Each check-in matches the student’s live face against their registered photos. Sharing a phone or a code does not move a face.'],
+    ['One phone, one owner', 'A phone marks its owner — and at most one classmate, flagged to the lecturer.'],
+    ['In the room, not in bed', 'Mapped venues check the phone’s position against the hall’s outline. Clearly-outside readings are rejected.'],
+  ] },
+
+  { eyebrow: 'Built for LASU reality', h1: 'Made for <em>this</em> campus.',
+    points: [
+      '<b>Any phone, any browser</b> — nothing from an app store, nothing to update.',
+      '<b>Light on data:</b> a whole check-in is lighter than opening a social app once.',
+      '<b>Students who cannot open their LASU mailbox</b> link a personal email and get their codes where they actually read mail.',
+      '<b>Rehearsed for the 8 a.m. rush:</b> 300 phones in one minute, everyone recorded exactly once.',
+    ] },
+
+  { eyebrow: 'Proof it holds up', h1: 'Tested like it is <em>already big.</em>', tiles: [
+    ['The 300-student rush, rehearsed', 'Simulated on real servers with the real face check: every student recorded exactly once, none twice, none lost.'],
+    ['1,280 automated tests', 'They run on every change before it can go live. 182 API routes, every one rate-limited and validated.'],
+    ['Nightly encrypted backups', 'Every backup is restored and compared before it is kept — a backup that was never tested is not a backup.'],
+    ['Two security reviews', 'And 38 written design decisions — every “why” is on record, open to the university’s own reviewers.'],
+  ] },
+
+  { eyebrow: 'For lecturers', h1: 'The register <em>writes itself.</em>',
+    points: [
+      '<b>Watch it fill live</b> — who is in, whose face was unsure, who needs a hand.',
+      '<b>Reports and the exam-eligibility list</b> (the 75% rule) as a spreadsheet, any week of the semester.',
+      '<b>Disputes are settled in the app</b>, with the evidence attached — not in the corridor after class.',
+    ] },
+
+  { eyebrow: 'For the department and faculty', h1: 'Every change <em>leaves a signature.</em>',
+    points: [
+      '<b>Class lists belong to the HOC</b> — the list is the source of truth for names and matric numbers.',
+      '<b>Corrections are never silent:</b> attendance is revoked, not deleted, and every correction records who and why.',
+      '<b>Appeals go to the department in-app</b> — a decided appeal is final and tamper-proof, enforced by the database itself.',
+    ] },
+
+  { eyebrow: 'Privacy, plainly', h1: 'The face photo <em>is deleted.</em>',
+    points: [
+      '<b>Check-in photos are deleted immediately after the check-in.</b> What remains is a mathematical signature that cannot be turned back into a photo.',
+      '<b>Consent first;</b> the student can see their own registered photo at any time.',
+      '<b>Location is read only at check-in</b>, only for mapped venues, and kept as evidence apart from the register.',
+      '<b>How long everything is kept is in writing</b> — and enforced by a job that runs every night.',
+    ] },
+
+  { eyebrow: 'What it costs', h1: 'Today: <em>₦0 a month.</em>', ledger: [
+    ['Today — the pilot', 'Every service on a permanent free plan; no credit card attached to anything.', '₦0', true],
+    ['Daily use across a faculty', 'A paid app-hosting plan (about 2–3 thousand students in daily use).', '≈ ₦28,000/mo', false],
+    ['The whole university', 'Worst case, 30,000+ students daily.', '≈ ₦50–60,000/mo', false],
+    ['If LASU adopts it', 'University servers and a lasu.edu.ng address.', '₦0 to the project', true],
+  ], note: 'Every price checked against the providers’ current rates, November 2026 · ~₦1,400/$ · full breakdown in the cost document' },
+
+  { eyebrow: 'The honest limits', h1: 'We say these <em>before you ask.</em>',
+    points: [
+      '<b>Free plans can pause in an extreme month.</b> Usage is monitored, and the upgrade is a ten-minute settings change the moment a faculty adopts it.',
+      '<b>Today every service sits under one developer’s accounts.</b> Every provider here supports transfer to a university account — that handover is prepared.',
+      '<b>Free email is capped at 300 a day</b> — a fallback doubles it, and a paid tier removes it entirely.',
+      '<b>After a quiet spell, the first request can take a second longer.</b> In practice the lecturer opens the session as students settle.',
+    ] },
+
+  { eyebrow: 'The ask', h1: 'Let the pilot <em>run in the open.</em>',
+    points: [
+      '<b>Today:</b> real class lists, real lectures, real registers in this faculty — the system is live and free.',
+      '<b>Next:</b> attendance.lasu.edu.ng on the university’s own infrastructure, with the university holding the keys.',
+    ], cta: true },
+];
+
+const root = document.getElementById('root');
+root.innerHTML = SLIDES.map((s, i) => {
+  const n = i + 1;
+  if (s.kind === 'title') {
+    return `<section class="slide title" data-i="${i}">
+      <img class="mark" alt="LASUATOS" src="data:image/svg+xml;utf8,${encodeURIComponent(MARK)}">
+      <h1>LASUATOS</h1>
+      <div class="tag">Attendance in seconds — and it can’t be faked.</div>
+      <div class="for">Built for Lagos State University · running as a live pilot today</div>
+      ${foot(n, SLIDES.length)}
+    </section>`;
+  }
+  let body = '';
+  if (s.points) body += `<ul class="points">${s.points.map((p) => `<li>${TICK}<span>${p}</span></li>`).join('')}</ul>`;
+  if (s.tiles) body += `<div class="tiles">${s.tiles.map(([b, t]) => `<div class="tile"><b>${b}</b><span>${t}</span></div>`).join('')}</div>`;
+  if (s.ledger) body += `<div class="ledger">${s.ledger.map(([b, t, price, zero]) => `<div class="row${zero ? ' zero' : ''}"><b>${b}</b><span>${t}</span><i>${price}</i></div>`).join('')}</div>${s.note ? `<div class="note">${s.note}</div>` : ''}`;
+  if (s.cta) body += `<div class="spacer"></div><div class="cta">${QR ? `<div class="qr"><img alt="Open LASUATOS" src="${QR}"></div>` : ''}<div><b>lasuatos.vercel.app</b><span>Open it on any phone — try the check-in yourself.</span></div></div>`;
+  return `<section class="slide" data-i="${i}">
+    ${brand}
+    <div class="eyebrow" style="margin-top:64px">${s.eyebrow}</div>
+    <h1>${s.h1}</h1>
+    ${s.sub ? `<div class="sub">${s.sub}</div>` : ''}
+    ${body}
+    <div class="spacer"></div>
+    ${foot(n, SLIDES.length)}
+  </section>`;
+}).join('');
+
+if (ONLY !== null) {
+  document.querySelectorAll('.slide').forEach((el) => el.classList.toggle('on', Number(el.dataset.i) === ONLY));
+}
+window.__SLIDE_COUNT = SLIDES.length;
+</script>
+</body>
+</html>
